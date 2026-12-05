@@ -408,7 +408,7 @@ class LWRFUiIOMapFeature(LWRFFeature, UiIOMapEncoderDecoder):
                 self.channel_zero_position = product_details["channel_zero_position"]
 
     def _process_state_update(self, state):
-        if state:
+        if state is not None:
             mapping = self.decode_io_mapping_value(state, self._channel_count, self.channel_zero_position)
             self.channel_input_mapped = bool(mapping["inputs"][self._channel])
             # _in = self.get_ui_io_data(mapping["inputs"], self._channel_count)
